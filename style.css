@@ -48,7 +48,7 @@ footer{margin:26px 16px 0;background:linear-gradient(160deg,var(--b1),var(--b2))
 
 .sv a.dbtn{background:#fff;color:#0b3d91;border:2px solid #0b3d91;box-shadow:none;margin-top:-2px}
 
-header{background:linear-gradient(90deg,#0000 0,#0000 122px,#0a3a8c 174px) left center/100% 100% no-repeat,var(--hero,url(hero.jpg)) left center/auto 100% no-repeat,linear-gradient(160deg,var(--b1) 0%,var(--b2) 55%,var(--b3) 100%);padding:14px 10px 32px 176px;min-height:174px;display:flex;flex-direction:column;justify-content:center}header h1{font-size:19px;line-height:1.4}header p{font-size:13.5px;margin-top:2px}header em{font-size:11px;margin-top:3px}header h1,header p,header em{text-shadow:0 2px 8px #000a}header .orb{display:none}header .logo{display:none}
+header{background:linear-gradient(160deg,var(--b1) 0%,var(--b2) 55%,var(--b3) 100%);padding:14px 14px 30px 148px;min-height:164px;display:flex;flex-direction:column;justify-content:center;position:relative;text-align:center}header::before{content:'';position:absolute;left:14px;top:16px;width:120px;height:120px;border-radius:16px;background:var(--hero,url(hero.jpg)) center/cover no-repeat;box-shadow:0 0 0 2.5px #ffc83d,0 5px 14px #0007}header h1,header p,header em{position:relative}header h1{font-family:'Cairo','Tajawal',sans-serif;font-size:18px;font-weight:800;line-height:1.55}header p{font-family:'Cairo','Tajawal',sans-serif;font-size:13px;font-weight:700;line-height:1.5;margin:2px 0 0}header em{font-family:'Tajawal',sans-serif;font-size:11.5px;font-weight:500;line-height:1.6;margin-top:4px;opacity:.9}header h1,header p,header em{text-shadow:0 2px 8px #000a}header .orb{display:none}header .logo{display:none}
 
 footer a.fbi{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#1877f2;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;opacity:1}
 
@@ -56,3 +56,4 @@ footer a.fbi{display:inline-flex;align-items:center;gap:8px;margin-top:10px;back
 .mv{display:flex;gap:4px}.mv .btn{padding:6px 9px;min-width:34px}
 
 .adimg{margin:0 0 12px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.15)}.adimg img{display:block;width:100%;height:auto}
+
