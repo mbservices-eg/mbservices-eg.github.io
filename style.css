@@ -45,3 +45,5 @@ footer{margin:26px 16px 0;background:linear-gradient(160deg,var(--b1),var(--b2))
 .tm2 span{font:600 13px 'Tajawal';padding:0 26px;color:var(--tx)}.tm2 span:before{content:'●';color:var(--gold);font-size:9px;margin-left:10px}
 @keyframes tmv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .dl{margin:12px 16px;text-align:center}.dl .btn{padding:14px;font-size:15px}.dl small{display:block;margin-top:8px;color:var(--mu);font-size:12px}.dl small a{color:var(--b3)}
+
+.sv a.dbtn{background:#fff;color:#0b3d91;border:2px solid #0b3d91;box-shadow:none;margin-top:-2px}

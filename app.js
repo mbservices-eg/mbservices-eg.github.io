@@ -1,7 +1,7 @@
 // MP Center - public app, data, backend (Supabase free tier, shared project, own keys mp_main / mp_release)
 const SB='https://sqxhttkblxkwvxckniev.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxeGh0dGtibHhrd3Z4Y2tuaWV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzQ3MDcsImV4cCI6MjExMTMxMDcwN30.mdCY56cK6M_eD9OGzvT7lCJOQj5jFrTyVR5M92DnBUw';
-const APP_VC=5;
+const APP_VC=6;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={name:'مركز إم بي للخدمات الإلكترونية',owner:'أ/ باسم وجيه',tag:'كل خدماتك الحكومية والرقمية في مكان واحد',
@@ -33,7 +33,7 @@ async function push(){if(!S||!S.admin)return;try{await refreshS();await api('/re
 function save(){localStorage.setItem('mp1',JSON.stringify(D));push()}
 const phoneLinks=()=>D.phones.filter(Boolean).map(p=>`<a href="tel:${esc(p)}">${esc(p)}</a>`).join(' / ');
 const footer=()=>`<footer><b>${esc(D.name)}</b><br>${esc(D.owner)}<br>📞 ${phoneLinks()}<br><small style="opacity:.8">إدارة: MR Basem Wageih</small><br><a href="#adminlogin" style="opacity:.6;font-size:12px">${admin?'لوحة التحكم':'دخول المدير'}</a></footer><a class="fab" href="${wa('مرحباً، أريد الاستفسار عن خدمة')}">💬 واتساب</a>`;
-const svcCard=s=>`<div class="sv"><a class="t" href="#svc/${s.id}"><div class="ic2" style="background:linear-gradient(135deg,${ccol(s.cat)[0]},${ccol(s.cat)[1]})">${esc(s.i||cat(s.cat).i)}</div><h3>${esc(s.name)}</h3></a><a class="btn" href="${wa('أريد طلب خدمة: '+s.name)}">طلب الخدمة</a></div>`;
+const svcCard=s=>`<div class="sv"><a class="t" href="#svc/${s.id}"><div class="ic2" style="background:linear-gradient(135deg,${ccol(s.cat)[0]},${ccol(s.cat)[1]})">${esc(s.i||cat(s.cat).i)}</div><h3>${esc(s.name)}</h3></a><a class="btn" href="${wa('أريد طلب خدمة: '+s.name)}"><svg viewBox="0 0 32 32" width="18" height="18" fill="#fff" style="vertical-align:-3px;margin-left:6px"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.56 4.19 1.61 6.01L4 29l8.14-1.57a12 12 0 0 0 3.9.65C22.67 28.08 28 22.68 28 16.05 28 9.4 22.67 3 16.04 3zm0 22.1c-1.2 0-2.38-.27-3.46-.8l-.5-.24-4.83.93.96-4.7-.27-.52a9.1 9.1 0 0 1-1.4-4.84c0-5.04 4.1-9.14 9.18-9.14s9.1 4.1 9.1 9.14-4.1 9.17-9.18 9.17h.4zm5.03-6.85c-.28-.14-1.64-.81-1.9-.9-.25-.1-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.19-.32.21-.6.07-.27-.14-1.16-.43-2.2-1.36-.81-.72-1.36-1.62-1.52-1.9-.16-.27-.02-.42.12-.56.12-.12.28-.32.41-.48.14-.16.18-.28.28-.46.09-.19.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.29s.98 2.66 1.12 2.84c.14.19 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.58.66.21 1.25.18 1.72.11.52-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z"/></svg>طلب الخدمة</a><a class="btn dbtn" href="#svc/${s.id}">📋 الأوراق المطلوبة</a></div>`;
 const docsBox=s=>!(s.docs&&s.docs.length)?`<div class="docs" style="color:#5b6b80">الأوراق المطلوبة هتتحدد قريباً، اسأل علينا على واتساب.</div>`:`<div class="docs"><b>الأوراق المطلوبة:</b><ul>${s.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
 const list=(l,msg)=>l.length?`<div class="grid">${l.map(svcCard).join('')}</div>`:`<div class="empty">${msg||'الخدمات هتتضاف قريباً. تقدر تتواصل معانا على واتساب.'}</div>`;
 const topbar=t=>`<div class="top"><a href="javascript:history.back()">→</a><b>${esc(t)}</b></div>`;
