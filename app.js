@@ -1,7 +1,7 @@
 // MP Center - public app, data, backend (Supabase free tier, shared project, own keys mp_main / mp_release)
 const SB='https://sqxhttkblxkwvxckniev.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxeGh0dGtibHhrd3Z4Y2tuaWV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzQ3MDcsImV4cCI6MjExMTMxMDcwN30.mdCY56cK6M_eD9OGzvT7lCJOQj5jFrTyVR5M92DnBUw';
-const APP_VC=15;
+const APP_VC=16;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={name:'مركز إم بي للخدمات الإلكترونية',owner:'أ/ باسم وجيه',tag:'كل خدماتك الحكومية والرقمية في مكان واحد',
@@ -61,5 +61,6 @@ async function doReg(){const n=$('#r_n').value.trim().replace(/\s+/g,' '),p=norm
  localStorage.setItem('mp_reg',JSON.stringify({name:n.split(' ')[0]}));render()}
 const regCard=()=>localStorage.getItem('mp_reg')?'':`<a class="regc" href="#register"><b>📝 سجّل برقم موبايلك</b><span>عشان توصلك خدماتنا الجديدة</span></a>`;
 function noteNew(){try{const ids=D.svcs.map(s=>s.id),k='mp_seen',old=JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(ids));if(!old)return;const nw=D.svcs.filter(s=>!old.includes(s.id));if(!nw.length)return;const b=document.createElement('div');b.style.cssText='position:fixed;z-index:98;top:0;left:0;right:0;padding:12px 16px;background:#25d366;color:#053b1a;font:700 14px Tahoma;text-align:center;direction:rtl';b.innerHTML='🔔 '+(nw.length>1?'خدمات جديدة: ':'خدمة جديدة: ')+nw.map(s=>`<a href="#svc/${s.id}" style="color:#0b3d91" onclick="this.parentNode.remove()">${esc(s.name)}</a>`).join('، ')+' <span onclick="this.parentNode.remove()" style="margin-right:12px">✕</span>';document.body.appendChild(b)}catch(e){}}
+async function initPush(){try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications;if(!P)return;P.addListener('registration',t=>{api('/rest/v1/mp_tokens',{m:'POST',h:{Prefer:'return=minimal'},b:{token:t.value}}).catch(()=>{})});let p=await P.checkPermissions();if(p.receive==='prompt'||p.receive==='prompt-with-rationale')p=await P.requestPermissions();if(p.receive==='granted')await P.register()}catch(e){}}
 mergeSeeds();render();
-(async()=>{try{await refreshS();if(await pull()){noteNew();render()}}catch(e){}checkUpdate()})();
+(async()=>{try{await refreshS();if(await pull()){noteNew();render()}}catch(e){}checkUpdate();initPush()})();

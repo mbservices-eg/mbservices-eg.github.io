@@ -53,3 +53,4 @@ header{background:linear-gradient(180deg,#0b3d9155 0%,#0b3d9122 40%,#06204ef2 10
 footer a.fbi{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#1877f2;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;opacity:1}
 
 .regc{display:block;margin:12px 16px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#0b3d91,#1a73e8);color:#fff;text-align:center;text-decoration:none}.regc b{display:block;font-size:16px}.regc span{font-size:12px;opacity:.9}
+.mv{display:flex;gap:4px}.mv .btn{padding:6px 9px;min-width:34px}
