@@ -54,3 +54,5 @@ footer a.fbi{display:inline-flex;align-items:center;gap:8px;margin-top:10px;back
 
 .regc{display:block;margin:12px 16px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#0b3d91,#1a73e8);color:#fff;text-align:center;text-decoration:none}.regc b{display:block;font-size:16px}.regc span{font-size:12px;opacity:.9}
 .mv{display:flex;gap:4px}.mv .btn{padding:6px 9px;min-width:34px}
+
+.adimg{margin:0 0 12px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.15)}.adimg img{display:block;width:100%;height:auto}
