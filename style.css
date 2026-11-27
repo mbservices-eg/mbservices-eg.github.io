@@ -49,3 +49,5 @@ footer{margin:26px 16px 0;background:linear-gradient(160deg,var(--b1),var(--b2))
 .sv a.dbtn{background:#fff;color:#0b3d91;border:2px solid #0b3d91;box-shadow:none;margin-top:-2px}
 
 header{background:linear-gradient(180deg,#0b3d9155 0%,#0b3d9122 40%,#06204ef2 100%),var(--hero,url(hero.jpg)) center top/cover no-repeat;padding:96px 18px 64px;min-height:390px;display:flex;flex-direction:column;justify-content:flex-end}header h1,header p,header em{text-shadow:0 2px 8px #000a}header .orb{display:none}header .logo{display:none}
+
+footer a.fbi{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#1877f2;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;opacity:1}
