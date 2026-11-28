@@ -57,3 +57,8 @@ footer a.fbi{display:inline-flex;align-items:center;gap:8px;margin-top:10px;back
 
 .adimg{margin:0 0 12px;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.15)}.adimg img{display:block;width:100%;height:auto}
 .vz{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;line-height:1.6}.vz b{font-family:'Cairo';font-size:17px}.vz .vzt{opacity:.85;font-size:12px}
+
+footer a.fbi.yti{background:#c4302b}
+.ytc{background:linear-gradient(135deg,#8e0e16,#e52d27);padding:0;overflow:hidden}
+.ytc a{display:block;color:#fff;text-decoration:none;padding:14px}
+.ytc a.ytv{background:rgba(0,0,0,.22);padding:10px 14px;font-size:13px;font-weight:700}
