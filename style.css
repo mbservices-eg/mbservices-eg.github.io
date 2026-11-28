@@ -96,3 +96,13 @@ html[data-theme=dark] .ytc{box-shadow:0 6px 18px #0009}
 .ytc .ytico{width:30px;height:30px;border-radius:9px}.ytc .ytico svg{width:19px;height:19px}
 .ytc .yttx b{font-size:13px}.ytc .yttx small{display:none}
 .ytc .ytgo{font-size:11px;padding:4px 9px}
+
+/* ---- one-row quick buttons (overrides compact cards) ---- */
+.qrow{display:flex;gap:8px;margin:10px 16px;justify-content:center}
+.qb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:14px;text-decoration:none;color:#fff;font-weight:700;font-size:11.5px;box-shadow:0 4px 10px #0003}
+.qb i{font-style:normal;font-size:17px;line-height:1;width:30px;height:30px;border-radius:50%;background:#ffffff26;display:flex;align-items:center;justify-content:center}
+.qb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qb.qg{background:linear-gradient(135deg,#128c4a,#25d366)}
+.qb.qr{background:linear-gradient(135deg,#ff3b30,#b31f19)}
+.qb.qb2{background:linear-gradient(135deg,#0b3d91,#1a73e8)}
+html[data-theme=dark] .qb{box-shadow:0 4px 12px #0009}
