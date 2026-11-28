@@ -107,9 +107,9 @@ html[data-theme=dark] .ytc{box-shadow:0 6px 18px #0009}
 .qb.qb2{background:linear-gradient(135deg,#0b3d91,#1a73e8)}
 html[data-theme=dark] .qb{box-shadow:0 4px 12px #0009}
 
-/* ---- icon-only quick row ---- */
-.qrow{gap:14px}
-.qb{flex:0 0 auto;width:48px;height:48px;padding:0;border-radius:50%;justify-content:center}
-.qb i{width:auto;height:auto;background:none;font-size:22px}
-.qb i svg{width:24px;height:24px}
-.qb span{display:none}
+/* ---- full-width quick row ---- */
+.qrow{gap:10px;margin:12px 16px}
+.qb{flex:1 1 0;width:auto;height:auto;min-height:74px;padding:10px 4px 9px;border-radius:16px;justify-content:center;gap:6px;font-size:12.5px}
+.qb i{width:auto;height:auto;background:none;display:flex}
+.qb i svg{width:26px;height:26px}
+.qb span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
