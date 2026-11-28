@@ -113,3 +113,5 @@ html[data-theme=dark] .qb{box-shadow:0 4px 12px #0009}
 .qb i{width:auto;height:auto;background:none;display:flex}
 .qb i svg{width:26px;height:26px}
 .qb span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ytlast{display:block;margin:-2px 16px 10px;text-align:center;font-size:12.5px;font-weight:700;color:var(--b3);text-decoration:none}
+html[data-theme=dark] .ytlast{color:#9cc2ff}
