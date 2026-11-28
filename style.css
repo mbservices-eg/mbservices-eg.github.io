@@ -62,3 +62,20 @@ footer a.fbi.yti{background:#c4302b}
 .ytc{background:linear-gradient(135deg,#8e0e16,#e52d27);padding:0;overflow:hidden}
 .ytc a{display:block;color:#fff;text-decoration:none;padding:14px}
 .ytc a.ytv{background:rgba(0,0,0,.22);padding:10px 14px;font-size:13px;font-weight:700}
+
+/* ---- night / day mode ---- */
+html[data-theme=dark]{--bg:#070c18;--tx:#e9eefb;--mu:#9aa9c4;--b1:#040a18;--b2:#0a2452;--b3:#14498f;--card:#0f1a2e;--soft:#152238;--line:#22334e}
+html[data-theme=dark] body{background:var(--bg);color:var(--tx)}
+html[data-theme=dark] .search input,html[data-theme=dark] .tick,html[data-theme=dark] .cat,html[data-theme=dark] .sv,html[data-theme=dark] .svc,html[data-theme=dark] .empty,html[data-theme=dark] .row,html[data-theme=dark] .tickr,html[data-theme=dark] .fm input,html[data-theme=dark] .fm textarea,html[data-theme=dark] .fm select{background:var(--card);color:var(--tx);border-color:var(--line)}
+html[data-theme=dark] .tickr{border:1px solid var(--line)}
+html[data-theme=dark] .docs{background:var(--soft);color:var(--tx)}
+html[data-theme=dark] .sv a.dbtn{background:var(--card);color:#cfe0ff;border-color:#2f4a72}
+html[data-theme=dark] .btn.g{background:#16233a;color:#cfe0ff}
+html[data-theme=dark] .cat,html[data-theme=dark] .sv,html[data-theme=dark] .svc,html[data-theme=dark] .row,html[data-theme=dark] .tickr,html[data-theme=dark] .search input,html[data-theme=dark] .empty{box-shadow:0 6px 18px #0007}
+html[data-theme=dark] .search input::placeholder,html[data-theme=dark] .fm input::placeholder{color:#7f8ea8}
+html[data-theme=dark] .docs small,html[data-theme=dark] .svc small,html[data-theme=dark] .cat span{color:var(--mu)}
+html[data-theme=dark] .adimg{box-shadow:0 4px 14px #0008}
+html[data-theme=dark] .cat i{box-shadow:0 6px 14px #0008}
+.tt{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff3d;background:#ffffff22;color:#fff;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:0}
+.tt:active{transform:scale(.94)}
+.top .tt{position:static;margin-inline-start:auto;width:34px;height:34px;font-size:16px}
