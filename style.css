@@ -106,3 +106,10 @@ html[data-theme=dark] .ytc{box-shadow:0 6px 18px #0009}
 .qb.qr{background:linear-gradient(135deg,#ff3b30,#b31f19)}
 .qb.qb2{background:linear-gradient(135deg,#0b3d91,#1a73e8)}
 html[data-theme=dark] .qb{box-shadow:0 4px 12px #0009}
+
+/* ---- icon-only quick row ---- */
+.qrow{gap:14px}
+.qb{flex:0 0 auto;width:48px;height:48px;padding:0;border-radius:50%;justify-content:center}
+.qb i{width:auto;height:auto;background:none;font-size:22px}
+.qb i svg{width:24px;height:24px}
+.qb span{display:none}
