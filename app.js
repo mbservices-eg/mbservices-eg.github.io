@@ -1,7 +1,7 @@
 // MP Center - public app, data, backend (Supabase free tier, shared project, own keys mp_main / mp_release)
 const SB='https://sqxhttkblxkwvxckniev.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxeGh0dGtibHhrd3Z4Y2tuaWV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzQ3MDcsImV4cCI6MjExMTMxMDcwN30.mdCY56cK6M_eD9OGzvT7lCJOQj5jFrTyVR5M92DnBUw';
-const APP_VC=36;
+const APP_VC=37;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={name:'مركز إم بي للخدمات الإلكترونية',owner:'أ/ باسم وجيه',tag:'كل خدماتك الحكومية والرقمية في مكان واحد',

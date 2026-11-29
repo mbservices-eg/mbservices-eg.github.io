@@ -187,3 +187,11 @@ html[data-theme=dark] .cpn .rc{background:#1b2433;box-shadow:0 4px 12px #0007}
 .crow .rc{flex:1 0 0;min-width:76px;background:var(--card,#fff);border-radius:16px;padding:10px 4px 8px;box-shadow:0 4px 12px #0b3d9118;gap:5px}
 .crow .rc i{width:44px;height:44px;line-height:44px;font-size:22px}.crow .rc b{font-size:11.5px;line-height:1.25}
 html[data-theme=dark] .crow .rc{background:#1b2433;box-shadow:0 4px 12px #0007}
+.stk{display:flex;flex-direction:column;gap:8px;margin:0 16px 12px}
+.stk .btn{width:100%;padding:12px;font-size:14.5px}
+.row.st{flex-direction:column;align-items:stretch;gap:8px}
+.row.st>span{flex:none}
+.row.st .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row.st .acts .btn{flex:1;min-width:0}
+.row.st .acts .mv{flex:none;display:flex;gap:4px}
+.row.st .acts .mv .btn{flex:none}
