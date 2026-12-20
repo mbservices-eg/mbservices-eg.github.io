@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "eg.mbservices.mbtasks",
+        "sha256_cert_fingerprints": ["FA:DB:D0:0B:BE:E7:6E:5E:61:1C:8A:6D:5F:63:F7:F9:08:F1:30:AD:29:39:F4:D7:33:A6:BA:6C:24:23:56:9A"]
+      }
+    }]
