@@ -195,3 +195,27 @@ html[data-theme=dark] .crow .rc{background:#1b2433;box-shadow:0 4px 12px #0007}
 .row.st .acts .btn{flex:1;min-width:0}
 .row.st .acts .mv{flex:none;display:flex;gap:4px}
 .row.st .acts .mv .btn{flex:none}
+
+/* ---- jobs ads banner (added Dec 21, 2026) ---- */
+.jadb{margin:14px 16px 0;background:var(--card,#fff);border-radius:20px;overflow:hidden;box-shadow:0 8px 22px #0b3d911f;border:1px solid rgba(0,0,0,.06)}
+.jadh{display:flex;align-items:center;gap:8px;padding:11px 14px 9px}
+.jadh .jtag{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border-radius:9px;padding:4px 10px;font:800 12px 'Cairo','Tajawal';white-space:nowrap}
+.jadh small{margin-right:auto;color:var(--mu);font-size:11px;font-weight:600}
+.jadc{position:relative;height:276px}
+.jads{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
+.jads.on{opacity:1;pointer-events:auto}
+.jadm{display:block;color:inherit;text-decoration:none}
+.jadi{position:relative;height:140px;background:#0b1a33;overflow:hidden}
+.jadi img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.jadin{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,var(--b2),var(--b3))}
+.jchip{position:absolute;top:10px;inset-inline-start:10px;background:#e11d48;color:#fff;font:800 11px 'Cairo','Tajawal';padding:3px 9px;border-radius:8px;box-shadow:0 3px 8px #0004}
+.jadx{padding:10px 14px 0}
+.jadx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 14px/1.5 'Cairo','Tajawal';color:var(--tx)}
+.jadx small{display:block;margin-top:3px;color:var(--mu);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jadb .jab{display:flex;gap:8px;padding:10px 14px 12px}
+.jadb .jab .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 10px;font-size:13px}
+.jadd{display:flex;gap:6px;justify-content:center;padding:9px 0 10px}
+.jadd i{display:block;width:7px;height:7px;border-radius:50%;background:#c9d5ea;cursor:pointer;transition:.3s}
+.jadd i.on{background:var(--b3);width:18px;border-radius:4px}
+html[data-theme=dark] .jadb{background:#1b2433;border-color:rgba(255,255,255,.1)}
+html[data-theme=dark] .jadd i{background:#3b4a63}
