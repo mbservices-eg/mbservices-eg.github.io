@@ -38,6 +38,20 @@ async function raw(p,o={}){const h={apikey:KEY,'Content-Type':'application/json'
 async function api(p,o={}){if(S&&S.exp&&Date.now()>S.exp&&S.rt){try{const j=await raw('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:S.rt},noauth:1});S.at=j.access_token;S.rt=j.refresh_token;S.exp=Date.now()+(j.expires_in||3600)*1000-60000;sv()}catch(e){S=null;sv();render();throw e}}return raw(p,o)}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const rem=x=>Math.max(0,(+x.price||0)-(+x.paid||0));
+function uiConfirm(msg){
+ return new Promise(res=>{
+  const o=document.createElement('div');o.className='modal';o.style.alignItems='center';
+  o.innerHTML=`<div style="border-radius:18px;max-width:400px;border-top:4px solid #ffc83d;padding:18px"><p style="margin:0 0 14px;font-family:'Cairo',sans-serif;font-weight:700;font-size:15px;line-height:1.8;color:#14213d">${esc(msg)}</p><div style="display:flex;gap:10px"><button type="button" class="bt r" id="mc-ok" style="flex:1;padding:12px">حذف</button><button type="button" class="bt g" id="mc-no" style="flex:1;padding:12px">إلغاء</button></div></div>`;
+  const done=v=>{document.removeEventListener('keydown',onKey);o.remove();res(v)};
+  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();done(false)}};
+  o.querySelector('#mc-ok').onclick=()=>done(true);
+  o.querySelector('#mc-no').onclick=()=>done(false);
+  o.onclick=e=>{if(e.target===o)done(false)};
+  document.addEventListener('keydown',onKey);
+  document.body.appendChild(o);
+  o.querySelector('#mc-no').focus();
+ });
+}
 const isOpen=x=>x.status!=='اتسلم';
 const late=x=>isOpen(x)&&x.due&&x.due<today(),dtod=x=>isOpen(x)&&x.due===today();
 const money=n=>(+n||0).toLocaleString('en-US')+' جنيه';
@@ -80,7 +94,7 @@ function openF(id){edit=id?L.find(x=>x.id==id):{customer:'',phone:'',service:'',
 async function save(id){const b={customer:$('#f_c').value.trim(),phone:$('#f_p').value.trim()||null,service:$('#f_s').value.trim(),price:+$('#f_pr').value||0,paid:+$('#f_pd').value||0,status:$('#f_st').value,due:$('#f_d').value||null,notes:$('#f_n').value.trim()||null};
  if(!b.customer||!b.service)return alert('اكتب اسم العميل والشغل المطلوب');b.done_at=b.status==='اتسلم'?new Date().toISOString():null;
  try{if(DEMO){if(id)Object.assign(L.find(x=>x.id==id),b);else L.push({id:Date.now(),...b})}else if(id)await api('/rest/v1/work_log?id=eq.'+id,{m:'PATCH',b});else await api('/rest/v1/work_log',{m:'POST',b});await load();$('#md').innerHTML='';render()}catch(e){alert(e.message)}}
-async function del(id){if(!confirm('تمسح الشغل ده نهائي؟'))return;try{if(DEMO)L=L.filter(x=>x.id!=id);else await api('/rest/v1/work_log?id=eq.'+id,{m:'DELETE'});await load();$('#md').innerHTML='';render()}catch(e){alert(e.message)}}
+async function del(id){if(!await uiConfirm('تمسح الشغل ده نهائي؟'))return;try{if(DEMO)L=L.filter(x=>x.id!=id);else await api('/rest/v1/work_log?id=eq.'+id,{m:'DELETE'});await load();$('#md').innerHTML='';render()}catch(e){alert(e.message)}}
 async function nextSt(id){const x=L.find(y=>y.id==id),i=ST.indexOf(x.status);if(i>2)return;const s=ST[i+1];try{if(DEMO)x.status=s;else await api('/rest/v1/work_log?id='+'eq.'+id,{m:'PATCH',b:{status:s,done_at:s==='اتسلم'?new Date().toISOString():null}});await load();render()}catch(e){alert(e.message)}}
 function csv(){const h=['العميل','الموبايل','الشغل','السعر','المدفوع','الباقي','الحالة','التسليم','ملاحظات'];const r=L.map(x=>[x.customer,x.phone,x.service,x.price,x.paid,rem(x),x.status,x.due,x.notes].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+h.join(',')+'\n'+r.join('\n')],{type:'text/csv'}));a.download='work-log-'+today()+'.csv';a.click()}
